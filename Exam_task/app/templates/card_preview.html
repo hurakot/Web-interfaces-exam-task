@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Превью карточек книг</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    body {
+        background: #d9cdf5;
+        padding: 30px 0;
+    }
+
+    /* Карточка отдельной книги */
+    .book-card {
+        background: rgba(40, 20, 120, 0.55);
+        border: 2px solid rgba(0, 0, 0, 0.45);
+        border-radius: 10px;
+        overflow: hidden;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        color: #fff;
+    }
+    .book-card__img-wrap {
+        background: rgba(108, 79, 196, 0.45);
+        text-align: center;
+        padding: 12px;
+        border-bottom: 2px solid rgba(0, 0, 0, 0.35);
+    }
+    .book-card__img-wrap img {
+        max-height: 260px;
+        max-width: 100%;
+        border-radius: 6px;
+    }
+    .book-card__body {
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+    .book-card__title {
+        color: #fff;
+        font-size: 1.25rem;
+        margin-bottom: 10px;
+    }
+    .book-card__info {
+        font-size: 0.92rem;
+    }
+    .book-card__info p {
+        margin-bottom: 5px;
+    }
+    .book-card__actions {
+        margin-top: auto;
+        padding-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .book-card__actions .btn {
+        flex: 1 1 auto;
+        white-space: nowrap;
+    }
+</style>
+</head>
+<body>
+
+<!-- Имитация основного контейнера col-10 из base.html -->
+<div class="container">
+  <div class="row">
+    <div class="col-10 mx-auto">
+
+      <div class="row g-4">
+        <!-- Карточка 1 -->
+        <div class="col-md-4">
+            <div class="book-card">
+                <div class="book-card__img-wrap">
+                    <img src="https://placehold.co/220x280/6c4fc4/fff?text=Cover+1">
+                </div>
+                <div class="book-card__body">
+                    <h3 class="book-card__title">Война и мир</h3>
+                    <div class="book-card__info">
+                        <p>Роман-эпопея о судьбах русского общества.</p>
+                        <p><strong>Год:</strong> 1869</p>
+                        <p><strong>Издательство:</strong> Русский вестник</p>
+                        <p><strong>Автор:</strong> Лев Толстой</p>
+                        <p><strong>Объём:</strong> 1300 стр.</p>
+                        <p><strong>Жанры:</strong> Роман, История</p>
+                    </div>
+                    <div class="book-card__actions">
+                        <a class="btn btn-info text-dark" href="#">Просмотр</a>
+                        <a class="btn btn-info text-dark" href="#">Изменить</a>
+                        <a class="btn btn-info text-dark" href="#">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Карточка 2 -->
+        <div class="col-md-4">
+            <div class="book-card">
+                <div class="book-card__img-wrap">
+                    <img src="https://placehold.co/220x280/6c4fc4/fff?text=Cover+2">
+                </div>
+                <div class="book-card__body">
+                    <h3 class="book-card__title">Преступление и наказание</h3>
+                    <div class="book-card__info">
+                        <p>Психологический роман о моральных терзаниях.</p>
+                        <p><strong>Год:</strong> 1866</p>
+                        <p><strong>Издательство:</strong> Русский вестник</p>
+                        <p><strong>Автор:</strong> Фёдор Достоевский</p>
+                        <p><strong>Объём:</strong> 670 стр.</p>
+                        <p><strong>Жанры:</strong> Роман, Драма</p>
+                    </div>
+                    <div class="book-card__actions">
+                        <a class="btn btn-info text-dark" href="#">Просмотр</a>
+                        <a class="btn btn-info text-dark" href="#">Изменить</a>
+                        <a class="btn btn-info text-dark" href="#">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Карточка 3 -->
+        <div class="col-md-4">
+            <div class="book-card">
+                <div class="book-card__img-wrap">
+                    <img src="https://placehold.co/220x280/6c4fc4/fff?text=Cover+3">
+                </div>
+                <div class="book-card__body">
+                    <h3 class="book-card__title">Мастер и Маргарита</h3>
+                    <div class="book-card__info">
+                        <p>Мистический роман о добре, зле и любви.</p>
+                        <p><strong>Год:</strong> 1967</p>
+                        <p><strong>Издательство:</strong> Москва</p>
+                        <p><strong>Автор:</strong> Михаил Булгаков</p>
+                        <p><strong>Объём:</strong> 480 стр.</p>
+                        <p><strong>Жанры:</strong> Роман, Фантастика</p>
+                    </div>
+                    <div class="book-card__actions">
+                        <a class="btn btn-info text-dark" href="#">Просмотр</a>
+                        <a class="btn btn-info text-dark" href="#">Изменить</a>
+                        <a class="btn btn-info text-dark" href="#">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Карточка 4 (начало второго ряда) -->
+        <div class="col-md-4">
+            <div class="book-card">
+                <div class="book-card__img-wrap">
+                    <img src="https://placehold.co/220x280/6c4fc4/fff?text=Cover+4">
+                </div>
+                <div class="book-card__body">
+                    <h3 class="book-card__title">Евгений Онегин</h3>
+                    <div class="book-card__info">
+                        <p>Роман в стихах о русской жизни XIX века.</p>
+                        <p><strong>Год:</strong> 1833</p>
+                        <p><strong>Издательство:</strong> Санкт-Петербург</p>
+                        <p><strong>Автор:</strong> Александр Пушкин</p>
+                        <p><strong>Объём:</strong> 220 стр.</p>
+                        <p><strong>Жанры:</strong> Роман в стихах</p>
+                    </div>
+                    <div class="book-card__actions">
+                        <a class="btn btn-info text-dark" href="#">Просмотр</a>
+                        <a class="btn btn-info text-dark" href="#">Изменить</a>
+                        <a class="btn btn-info text-dark" href="#">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

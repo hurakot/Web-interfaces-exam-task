@@ -1,0 +1,12 @@
+
+<!-- editing.html - Страница добавления/редактирования книги -->
+
+{% extends 'base.html' %}
+
+{% from "macros.html" import change_add_book %}
+
+{% block content %}
+
+    <div>{{ change_add_book(mode, all_genres, selected_genres, book) }}</div>
+
+{% endblock %}

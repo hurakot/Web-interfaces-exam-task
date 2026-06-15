@@ -1,0 +1,79 @@
+
+<!-- watch.html - Страница просмотра данных о книге -->
+
+{% extends 'base.html' %}
+
+{% from "macros.html" import change_add_book %}
+
+{% block content %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='main_page.css') }}">
+    <div>
+        <div class="col-md-5">
+            <div class="book-card">
+                <div class="book-card__img-wrap">
+                    {% if book.cover[0] %}
+                        <img src="{{ url_for('static', filename='uploads/' + book.cover[0].name_file ) }}">
+                    {% else %}
+                        <img src="https://placehold.co/220x280/6c4fc4/fff?text=Cover+1">
+                    {% endif%}
+                </div>
+                <div class="book-card__body">
+                    <h3 class="book-card__title">{{ book.name }}</h3>
+                    <div class="book-card__info">
+                        <p>{{ clean_description | safe }}</p>
+                        <p><strong>Год:</strong> {{ book.year }}</p>
+                        <p><strong>Издательство:</strong> {{ book.publishing_house }}</p>
+                        <p><strong>Автор:</strong> {{ book.author }}</p>
+                        <p><strong>Объём:</strong> {{ book.volume }} стр.</p>
+                        <p><strong>Жанры:</strong> {{ book.genres }}</p>
+                    </div>
+                    <div class="book-card__actions">
+                        {% if user_role == "admin" or user_role == "moderator" or user_role == "user" %}
+                            <a class="btn btn-info text-dark" href="{{ url_for('watch', id=book.id) }}">Просмотр</a>
+                        {% endif %}    
+                        {% if user_role == "admin" or user_role == "moderator" %}
+                            <a class="btn btn-info text-dark" href="{{ url_for('editing', id=book.id) }}">Редактирование</a>
+                        {% endif %}
+                        {% if user_role == "admin" %}
+                            <a class="btn btn-info text-dark" data-bs-toggle="modal" data-bs-target="#bookModal{{ book.id }}">Удаление</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% if user_review %}
+        <div>
+            <div class="d-flex">
+                <div class="flex-grow-1 ms-3 my-3">
+                    <h3>Ваш отзыв:</h3>
+                    <h5>{{ user_review.User.surname }} {{ user_review.User.name }} {{ user_review.User.patronymic }}</h5>
+                    <p>{{ user_review.Review.text }}</p>
+                    <p>Оценка книги: {{ user_review.Review.grade }}</p>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <a class="btn btn-info text-dark" href="{{ url_for('create_review', id=book.id) }}">Написать отзыв</a>
+    {% endif %}        
+    <div>
+        {% for review in reviews %}
+        {% endfor %}
+    </div>
+    <div class="row justify-content-center">
+        <div class="col-md-8 mb-3 justify-content-start">
+            <h4 class="mt-3 mb-5 mx-4">Комментарии: </h4>
+            {% for review in reviews %}
+                <div class="d-flex">
+                    <div class="flex-grow-1 ps-3 py-3 ms-3 my-3 text-start comment">             
+                        <h5>{{ review.User.surname }} {{ review.User.name }} {{ review.User.patronymic }}</h5>
+                        <p>{{ review.Review.text }}</p>
+                        <p>Оценка книги: {{ review.Review.grade }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+
+{% endblock %}

@@ -1,0 +1,44 @@
+
+<!-- macros.html - Макрос, используемый для реализации страниц добавления и редактирования книг. -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='create_account.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/easymde/dist/easymde.min.css">
+    <script src="https://unpkg.com/easymde/dist/easymde.min.js"></script>
+
+    <div class="form-card">
+        <h1 class="form-title">Создание рецензии</h1>
+
+        <form method="POST" action="{{ url_for('create_review', id=book.id) }}">
+
+            <div class="form-grid">
+        <!-- Каждая строка = подпись слева + поле справа -->
+                <label class="grid1-label" for="text">Текст отзыва:</label>
+                <textarea class="grid1-input" id="text" name="text" type="text" rows="5" ></textarea>
+                <script>
+                    new EasyMDE({ element: document.getElementById('text') });
+                </script>
+                
+                <label class="grid-label">Оценка книги:</label>
+                <select class="d-flex flex-column" name="mark">
+                    <option value="5" selected>5 – отлично</option>
+                    <option value="4">4 – хорошо</option>
+                    <option value="3">3 – удовлетворительно</option>
+                    <option value="2">2 – неудовлетворительно</option>
+                    <option value="1">1 – плохо</option>
+                    <option value="0">0 – ужасно</option>
+                </select>
+            </div>
+
+            <div class="text-end mt-3">
+                <a class="btn btn-info" href="{{ url_for('main_page') }}">На главную страницу</a>
+                <button type="submit" class="btn form-btn">Отправить рецензию</button>
+
+            </div>
+        </form>
+    </div>
+
+{% endblock %}

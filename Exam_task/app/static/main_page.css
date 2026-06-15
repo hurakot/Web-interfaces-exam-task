@@ -1,0 +1,62 @@
+
+
+/* main_page.css - Файл с стилями для главной страницы сайта */
+
+    body {
+        background: #d9cdf5;
+        padding: 30px 0;
+    }
+
+    /* Карточка отдельной книги */
+    .book-card {
+        background: rgba(40, 20, 120, 0.55);
+        border: 2px solid rgba(0, 0, 0, 0.45);
+        border-radius: 10px;
+        overflow: hidden;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        color: #fff;
+    }
+    .book-card__img-wrap {
+        background: rgba(108, 79, 196, 0.45);
+        text-align: center;
+        padding: 12px;
+        border-bottom: 2px solid rgba(0, 0, 0, 0.35);
+    }
+    .book-card__img-wrap img {
+        max-height: 260px;
+        max-width: 100%;
+        border-radius: 6px;
+    }
+    .book-card__body {
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+    .book-card__title {
+        color: #fff;
+        font-size: 1.25rem;
+        margin-bottom: 10px;
+    }
+    .book-card__info {
+        font-size: 0.92rem;
+    }
+    .book-card__info p {
+        margin-bottom: 5px;
+    }
+    .book-card__actions {
+        margin-top: auto;
+        padding-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .book-card__actions .btn {
+        flex: 1 1 auto;
+        white-space: nowrap;
+    }
+    .comment{
+        background-color: #9F75F1;
+    }

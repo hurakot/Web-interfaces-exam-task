@@ -1,0 +1,222 @@
+
+<!-- main_page.html - Главная страница сайта, на которую заходят все пользователи -->
+
+{% extends 'base.html' %}
+
+{% from "macros.html" import change_add_book %}
+
+{% block content %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='main_page.css') }}">
+
+    <div class="container">
+        <div class="row">
+            <div class="col-12 mx-auto">
+                <div class="row g-4">
+                    {% for book in books %}
+                        <div class="col-md-5">
+                            <div class="book-card">
+                                <div class="book-card__img-wrap">
+                                    <img src="{{ url_for('static', filename='uploads/' + book.cover[0].name_file ) }}">
+                                </div>
+                                <div class="book-card__body">
+                                    <h3 class="book-card__title">{{ book.name }}</h3>
+                                    <div class="book-card__info">
+                                        <p>{{ book.short_description }}</p>
+                                        <p><strong>Год:</strong> {{ book.year }}</p>
+                                        <p><strong>Издательство:</strong> {{ book.publishing_house }}</p>
+                                        <p><strong>Автор:</strong> {{ book.author }}</p>
+                                        <p><strong>Объём:</strong> {{ book.volume }} стр.</p>
+                                        <p><strong>Жанры:</strong> {{ book.genres }}</p>
+
+                                    </div>
+                                    <div class="book-card__actions">
+                                        {% if user_role == "admin" or user_role == "moderator" or user_role == "user" %}
+                                            <a class="btn btn-info text-dark" href="{{ url_for('watch', id=book.id) }}">Просмотр</a>
+                                        {% endif %}    
+                                        {% if user_role == "admin" or user_role == "moderator" %}
+                                            <a class="btn btn-info text-dark" href="{{ url_for('editing', id=book.id) }}">Редактирование</a>
+                                        {% endif %}
+                                        {% if user_role == "admin" %}
+                                            <a class="btn btn-info text-dark" data-bs-toggle="modal" data-bs-target="#bookModal{{ book.id }}">Удаление</a>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# ---- Модально окно удаления книги ---- #}
+                        <div class="modal fade" id = "bookModal{{ book.id }}">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Удаление записи</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <input value="{{ book.id }}" name="id" type="hidden">Вы правда хотите удалить задание {{ book.name }}?
+                                    </div>
+                                    <div class="modal-footer">
+                                        <form method="POST" action="{{ url_for('delete', id = book.id) }}">
+                                            <button class="btn btn-danger">Удалить</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                    {% if user_role == "admin" %}
+                        <a class="btn btn-info text-dark" href="{{ url_for('add') }}">Добавить книгу</a>
+                    {% endif %}
+
+                    {# ---- Пагинация ---- #}
+                    <nav class="d-flex justify-content-center mb-3">
+                        <ul class="pagination mb-0">
+                            <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+                                <a class="page-link" href="{{ url_for('main_page', page=pagination.prev_num) if pagination.has_prev else '#' }}">&lt;</a>
+                            </li>
+
+                            {% for p in pagination.iter_pages() %}
+                                {% if p %}
+                                    <li class="page-item {% if p == pagination.page %}active{% endif %}">
+                                        <a class="page-link" href="{{ url_for('main_page', page=p) }}">{{ p }}</a>
+                                    </li>
+                                {% else %}
+                                    <li class="page-item disabled"><span class="page-link">…</span></li>
+                                {% endif %}
+                            {% endfor %}
+
+                            <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+                                <a class="page-link"
+                                    href="{{ url_for('main_page', page=pagination.next_num) if pagination.has_next else '#' }}">&gt;</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>    
+            </div>
+        </div>    
+    </div>
+
+    <style>
+        /* Приветственный блок */
+        .welcome-block {
+            background: rgba(108, 79, 196, 0.45);
+            border: 1px solid rgba(0, 0, 0, 0.25);
+            border-radius: 4px;
+        }
+
+        /* Панель-рамка вокруг списка заданий */
+        .tasks-panel {
+            border: 1px solid rgba(0, 0, 0, 0.25);
+            border-radius: 4px;
+        }
+
+        /* Карточка отдельного задания */
+        .task-card {
+            background: rgba(40, 20, 120, 0.55);
+            border-radius: 4px;
+        }
+        .task-card__title {
+            background: #6c4fc4;
+            border-radius: 4px;
+        }
+        .task-card__title h3 { color: #2b2b6b; }
+        .task-card__desc,
+        .task-card__badges {
+            background: rgba(108, 79, 196, 0.45);
+            border-radius: 4px;
+        }
+
+        /* Плашки с характеристиками */
+        .badge-item {
+            display: inline-block;
+            background: rgba(108, 79, 196, 0.55);
+            border: 1px solid rgba(0, 0, 0, 0.35);
+            border-radius: 3px;
+            padding: 4px 10px;
+            color: #111;
+            font-size: 0.95rem;
+        }
+
+    
+
+        /* Цвет неактивных блоков пагинации */
+        .pagination{
+            background-color: #9F75F1;
+            color: #111;
+            border-color: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+        }
+
+        .pagination .page-item.disabled .page-link {
+            background-color: #9F75F1;
+            color: #111;
+            border-color: rgba(0, 0, 0, 0.3);
+        }
+
+
+
+        /* Пагинация в фиолетовой гамме */
+        .pagination .page-link {
+            color: #111;
+            background: rgba(108, 79, 196, 0.55);
+            border-color: rgba(0, 0, 0, 0.3);
+        }
+        .pagination .page-item.active .page-link {
+            background: #6c4fc4;
+            border-color: rgba(0, 0, 0, 0.3);
+            color: #2b2b6b;
+        }
+
+
+
+        /* Стили, связанный с модальным окном */
+        .welcome-block {
+            background: rgba(108, 79, 196, 0.45);
+            border: 1px solid rgba(0, 0, 0, 0.25);
+            border-radius: 4px;
+        }
+
+        .tasks-panel {
+            border: 1px solid rgba(0, 0, 0, 0.25);
+            border-radius: 4px;
+        }
+
+        /* Стили task-card - */
+        .task-card { background: rgba(40, 20, 120, 0.55); border-radius: 4px; }
+        .task-card__title { background: #6c4fc4; border-radius: 4px; }
+        .task-card__title h3 { color: #2b2b6b; }
+        .task-card__desc,
+        .task-card__badges { background: rgba(108, 79, 196, 0.45); border-radius: 4px; }
+
+        /* Стили task-card - */
+        .badge-item {
+            display: inline-block;
+            background: rgba(108, 79, 196, 0.55);
+            border: 1px solid rgba(0, 0, 0, 0.35);
+            border-radius: 3px;
+            padding: 4px 10px;
+            color: #111;
+            font-size: 0.95rem;
+        }
+
+        /* Модальное окно задания */
+        .task-modal { background: #6c5fc4; border: 1px solid rgba(0, 0, 0, 0.3); }
+        .task-modal__title { color: #2b2b6b; }
+
+        .pagination .page-link {
+            color: #111;
+            background: rgba(108, 79, 196, 0.55);
+            border-color: rgba(0, 0, 0, 0.3);
+        }
+        .pagination .page-item.active .page-link {
+            background: #6c4fc4;
+            border-color: rgba(0, 0, 0, 0.3);
+            color: #2b2b6b;
+        }
+    </style>
+
+
+
+
+
+{% endblock %}

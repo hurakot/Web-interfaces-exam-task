@@ -1,0 +1,41 @@
+
+<!-- authorization.html - Страница просмотра данных о книге -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+  <div class="auth-card mx-auto">
+
+  <!-- Кнопка закрытия -->
+    <a href="{{ url_for('main_page') }}" class="auth-close" aria-label="Закрыть">&times;</a>
+
+    <h1 class="auth-title">Авторизация:</h1>
+
+    <form method="POST" action="{{ url_for('authorization') }}">
+
+    <!-- Блок с полями -->
+      <div class="auth-fields">
+        <label class="auth-label" for="login">Введите логин:</label>
+        <input type="text" class="form-control auth-input" id="login" name="username" placeholder="Логин">
+
+        <label class="auth-label" for="password">Введите пароль:</label>
+        <input type="password" class="form-control auth-input" id="password" name="password" placeholder="Пароль">
+
+        <label class="auth-label">
+          <input type="checkbox" name="remember"> Запомнить меня
+        </label>
+      </div>
+
+    <!-- Кнопка входа -->
+      <div class="text-center">
+        <button type="submit" class="btn auth-btn-login">Войти в систему</button>
+      </div>
+    </form>
+    
+</div>
+
+
+
+{% endblock %}

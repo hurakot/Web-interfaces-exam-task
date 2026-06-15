@@ -1,0 +1,71 @@
+
+<!-- table_review.html - Страница с таблицей рецензий -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='CRUD_table.css') }}">
+    <div class="container py-4">
+
+        {# ---- Верхняя панель навигационных кнопок ---- #}
+        <div class="d-flex flex-wrap gap-2 mb-4">
+            <a class="btn btn-info text-dark" href="{{ url_for('main_page') }}">Вернуться на главную страницу</a>
+        </div>
+        {% if user_role == "user" %}
+            <h1 class="mb-4">Мои рецензии</h1>
+        {% endif %}
+        {% if user_role == "moderator" %}
+            <h1 class="mb-4">Модерация рецензий</h1>
+        {% endif %}
+
+
+        {# ---- Таблица представителей ---- #}
+        <table class="table table-bordered align-middle text-center w-auto">
+            <thead>
+                <tr>
+                    <th>id рецензии</th>
+                    <th>Название книги</th>
+                    <th>Имя пользователя</th>
+                    <th>Дата рецензии</th>
+                    <th>Рассмотреть</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for review in reviews %}
+                    <tr>
+                        <td>{{ review.Review.id }}</td>
+                        <td>{{ review.Book.name }}</td>
+                        <td>{{ review.User.name }}</td>
+                        <td>{{ review.Review.date_addition }}</td>
+                        <td><a class="btn btn-sm btn-primary" href="{{ url_for('watch_review', id=review.Review.id) }}">Рассмотреть</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {# ---- Пагинация ---- #}
+    <nav class="d-flex justify-content-center mb-3">
+        <ul class="pagination mb-0">
+            <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+                <a class="page-link" href="{{ url_for('table_review', page=pagination.prev_num) if pagination.has_prev else '#' }}">&lt;</a>
+            </li>
+
+            {% for p in pagination.iter_pages() %}
+                {% if p %}
+                    <li class="page-item {% if p == pagination.page %}active{% endif %}">
+                        <a class="page-link" href="{{ url_for('table_review', page=p) }}">{{ p }}</a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled"><span class="page-link">…</span></li>
+                {% endif %}
+            {% endfor %}
+
+            <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+                <a class="page-link"
+                    href="{{ url_for('table_review', page=pagination.next_num) if pagination.has_next else '#' }}">&gt;</a>
+            </li>
+        </ul>
+    </nav>
+
+
+{% endblock %}

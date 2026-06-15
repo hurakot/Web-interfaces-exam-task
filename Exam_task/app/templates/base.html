@@ -1,0 +1,99 @@
+
+<!-- base.html - Шаблон, на котором создаются все страницы сайта -->
+<!-- В основном содержит размещение в центре и заголовок сайта-->
+
+<!-- main_page.html - Главная страница сайта, на которую заходят все пользователи -->
+<!-- editing.html - Страница добавления/редактирования книги -->
+<!-- watch.html - Страница просмотра данных о книге -->
+<!-- authorization.html - Страница просмотра данных о книге -->
+<!-- table_review.html - Страница с таблицей рецензий -->
+
+<!--
+Шаблон, на основе которого построены все страницы
+-->
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+
+    <title>
+      Экзаменационное задание
+    </title>
+  </head>
+  <body>
+    <header>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+              <a class="navbar-brand" href="{{ url_for('main_page') }}">Главная страница</a>
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                  <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('table_review') }}">{% if user_role == "user" %}Мои рецензии{% elif user_role == "moderator" %}Модерация рецензий{% endif %}</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="{{ url_for('main_page') }}">Главная страница</a>
+                  </li>
+                  {% if user_role == "admin" %}
+                    <li class="nav-item">
+                      <a class="nav-link" href="{{ url_for('add') }}">Добавить книгу</a>
+                    </li>
+                  {% endif %}
+                </ul>
+              </div>
+            </div>
+          </nav>
+    </header>
+
+    <main>
+      <div class="container">   
+        <div class="row">
+          <div class="col-10 mx-auto d-flex justify-content-center align-items-center">
+            <div class="main-container">
+              {% for cat, msg in get_flashed_messages(True) %}
+                <div class="alert alert-{{cat}}">
+                  {{msg}}
+                </div>
+              {% endfor %}
+
+              {% block content %}
+
+              {% endblock %}
+            </div>
+          </div>
+          <div class="col-2">
+            {% if user_role == "none" %}
+              <form method="POST" action="{{ url_for('authorization') }}">
+                <button type="submit" class="btn mini-box-btn">Войти</button>
+              </form>
+            {% else %}
+              <div class="mini-box">
+                <p class="mini-box-text">Роль пользователя: {{ user_role }}</p>
+                <p class="mini-box-text">ФИО: {{ current_user.surname }} {{ current_user.name }} {{ current_user.patronymic }}</p>
+              </div>
+              <form method="POST" action="{{ url_for('goout') }}">
+                <button type="submit" class="btn mini-box-btn">Выйти из системы</button>
+              </form>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="footer_div">
+        <p>Патокин Павел Евгеньевич, группа 241-327, Курсовой проект с сайтом наёмников</p>
+      </div>
+    </footer>
+  </body>
+</html>

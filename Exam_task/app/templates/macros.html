@@ -1,0 +1,74 @@
+
+<!-- macros.html - Макрос, используемый для реализации страниц добавления и редактирования книг. -->
+
+
+
+{% macro change_add_book(mode, all_genres, selected_genres, book) %}
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='create_account.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/easymde/dist/easymde.min.css">
+    <script src="https://unpkg.com/easymde/dist/easymde.min.js"></script>
+
+    <div class="form-card">
+
+        <h1 class="form-title">{% if mode == "add" %}Добавление книги{% else %}Изменение книги{% endif %}</h1>
+        {% if mode == "add" %}
+            <form method="POST" action="{{ url_for('add') }}" enctype="multipart/form-data">
+        {% elif mode == "change" %}
+            <form method="POST" action="{{ url_for('editing', id=book.id) }}" enctype="multipart/form-data">
+        {% endif %}
+            <div class="form-grid">
+            <!-- Каждая строка = подпись слева + поле справа -->
+                <label class="grid-label" for="name">Название книги:</label>
+                <input class="grid-input" id="name" name="name" type="text" value="{% if mode == 'change' %}{{ book.name }}{% endif %}">
+                
+                <label class="grid1-label" for="short_description">Краткое описание книги:</label>
+                <textarea class="grid1-input" id="short_description" name="short_description" type="text" rows="5" >{% if mode == 'change' %}{{ book.short_description }}{% endif %}</textarea>
+                <script>
+                    new EasyMDE({ element: document.getElementById('short_description') });
+                </script>
+                
+                <label class="grid1-label" for="year">Год выпуска книги:</label>
+                <input class="grid-input" id="year" name="year" type="date" value="{% if mode == 'change' %}{{ book.year }}{% endif %}">
+
+                <label class="grid1-label" for="publishing_house">Издатель книги:</label>
+                <input class="grid-input" id="publishing_house" name="publishing_house" type="text" value="{% if mode == 'change' %}{{ book.publishing_house }}{% endif %}">
+
+                <label class="grid-label" for="author">Автор книги:</label>
+                <input class="grid-input" id="author" name="author" type="text" value="{% if mode == 'change' %}{{ book.author }}{% endif %}">
+                
+                <label class="grid-label">Жанры книги:</label>
+
+                <div class="d-flex flex-column">
+                    {% for code, title in all_genres %}
+                        <label><input type="checkbox" name="genre" value="{{ code }}" {% if code in selected_genres %}checked{% endif %}>{{ title }}</label>
+                    {% endfor %}
+                </div>
+
+                <label class="grid-label" for="volume">Кол-во страниц:</label>
+                <input class="grid-input" id="volume" name="volume" type="text" value="{% if mode == 'change' %}{{ book.volume }}{% endif %}">
+
+                {% if mode == "add" %}
+                    <label class="grid-label" for="cover">Обложка книги:</label>
+                    <input class="grid-input" type="file" name="cover" id="cover" accept="image/*">
+                {% endif %}
+            </div>
+
+            <div class="text-end mt-3">
+                <a class="btn btn-info" href="{{ url_for('main_page') }}">На главную страницу</a>
+                {% if mode == "add" %}
+                    <button type="submit" class="btn form-btn">Добавить новую книгу</button>
+                {% elif mode == "change" %}
+                    <button type="submit" class="btn form-btn">Изменить книгу</button>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+
+    <style>
+        .selecting{
+            height: auto;
+        }
+    </style>
+
+{% endmacro %}

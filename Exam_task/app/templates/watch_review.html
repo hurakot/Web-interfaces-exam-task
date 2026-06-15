@@ -1,0 +1,48 @@
+
+<!-- watch_review.html - Страница, на которой рассматривают все подробности рецензии -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='CRUD_table.css') }}">
+    <div class="container py-4">
+
+        <h1 class="mb-4">Просмотр рецензии</h1>
+
+        {# ---- Таблица выбранной рецензии ---- #}
+        <table class="table table-bordered align-middle text-center w-auto">
+            <thead>
+                <tr>
+                    <th>Характеристики</th>
+                    <th>Значение</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>id отзыва</td>
+                    <td>{{ review.Review.id }}</td>
+                </tr>
+                <tr>
+                    <td>Текст отзыва</td>
+                    <td>{{ review.Review.text }}</td>
+                </tr>
+                <tr>
+                    <td>Имя пользователя</td>
+                    <td>{{ review.User.name }}</td>
+                </tr>
+                <tr>
+                    <td>Статус рецензии</td>
+                    <td>{{ review.Status_review.status_review }}</td>
+                </tr>
+                <tr>
+                    <td>Дата добавления рецензии</td>
+                    <td>{{ review.Review.date_addition }}</td>
+                </tr>
+            </tbody>
+        </table>
+        <a class="btn btn-info text-dark" href="{{ url_for('review_accept', id=review.Review.id) }}">Одобрить</a>
+        <a class="btn btn-info text-dark" href="{{ url_for('review_reject', id=review.Review.id) }}">Отклонить</a>
+    </div>
+    
+{% endblock %}
